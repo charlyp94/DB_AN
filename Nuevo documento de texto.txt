@@ -1,0 +1,40 @@
+-- 1. Tabla de Usuarios
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    rol VARCHAR(20) DEFAULT 'usuario' -- Puede ser 'admin' o 'usuario'
+);
+
+-- 2. Tabla de Productos
+CREATE TABLE productos (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    precio DECIMAL(10, 2) NOT NULL,
+    stock INT DEFAULT 0,
+    imagen_url VARCHAR(255)
+);
+
+-- 3. Tabla de Pedidos (Relaciona usuarios con productos)
+CREATE TABLE pedidos (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT REFERENCES usuarios(id),
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    total DECIMAL(10, 2)
+);
+
+ALTER TABLE usuarios 
+ADD COLUMN dni VARCHAR(20),
+ADD COLUMN domicilio VARCHAR(255),
+ADD COLUMN telefono VARCHAR(50);
+
+-- Asegúrate de que la columna exista
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS rol VARCHAR(20) DEFAULT 'usuario';
+
+-- Cámbialo por tu correo real con el que te registraste
+UPDATE usuarios SET rol = 'admin' WHERE email = 'charly.perales.011@gmail.com';
+
+UPDATE usuarios SET rol = 'admin' WHERE email = 'charly.perales.011@gmail.com';
+
